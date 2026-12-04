@@ -1,0 +1,15 @@
+# Editor & IDE internal files
+.vscode/
+extensions/
+argv.json
+
+# Other local projects
+english-master-app/
+
+# Node / Runtime
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db

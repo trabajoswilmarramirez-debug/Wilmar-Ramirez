@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VivoMarket — Red Social, En Vivo y Tienda</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Barra superior fija -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="#feed" class="brand" id="brand-logo" aria-label="VivoMarket Inicio">
+        <span class="brand-icon" aria-hidden="true">VM</span>
+        <span class="brand-name">VivoMarket</span>
+      </a>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="global-search"
+          placeholder="Buscar productos, transmisiones o publicaciones..."
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-open-golive" class="btn btn-live">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>🔴 Transmitir en Vivo</span>
+      </button>
+      <button type="button" id="btn-open-cart" class="btn btn-cart" aria-label="Abrir carrito">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-label">Carrito</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+      <div id="auth-bar" class="auth-bar">
+        <button type="button" id="btn-open-auth" class="btn btn-secondary btn-sm">
+          Iniciar Sesión / Registrarse
+        </button>
+        <div id="user-badge" class="user-badge hidden">
+          <span class="user-badge-name" id="user-badge-name">Usuario</span>
+          <span class="user-badge-role" id="user-badge-role">comprador</span>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-secondary btn-sm hidden">
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principal de 3 columnas -->
+  <div class="app-layout">
+    <!-- Sidebar izquierdo: Navegación -->
+    <aside class="sidebar-left">
+      <div class="user-mini-card">
+        <div class="avatar avatar-primary" id="current-user-avatar">WR</div>
+        <div class="user-mini-info">
+          <strong id="current-user-name">Invitado VivoMarket</strong>
+          <span class="user-mini-role">Comprador y Vendedor</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-item active" data-tab="feed">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span>Inicio / Feed</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="live">
+          <span class="nav-icon" aria-hidden="true">📺</span>
+          <span>En Vivo</span>
+          <span class="nav-live-pill" id="nav-live-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="reels">
+          <span class="nav-icon" aria-hidden="true">🎬</span>
+          <span>Videos Cortos</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="marketplace">
+          <span class="nav-icon" aria-hidden="true">🛍️</span>
+          <span>Tienda</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="studio">
+          <span class="nav-icon" aria-hidden="true">🎛️</span>
+          <span>Panel Vendedor</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="orders">
+          <span class="nav-icon" aria-hidden="true">📦</span>
+          <span>Mis Pedidos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-promo card">
+        <h4>Vende en tiempo real</h4>
+        <p>Inicia un video en vivo, fija productos de tu catálogo y cierra ventas directo desde el chat.</p>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <!-- Pestaña 1: Feed Social -->
+      <section id="tab-feed" class="tab-panel active">
+        <div class="card composer-card">
+          <form id="post-form" class="composer-form">
+            <div class="composer-top">
+              <div class="avatar avatar-primary">Tú</div>
+              <textarea
+                id="post-content"
+                rows="3"
+                placeholder="¿Qué producto quieres mostrar o recomendar hoy en VivoMarket?"
+                required
+              ></textarea>
+            </div>
+            <div class="composer-footer">
+              <div class="composer-attach">
+                <label for="post-product-select" class="sr-only">Etiquetar producto</label>
+                <select id="post-product-select" class="input-select">
+                  <option value="">🏷️ Etiquetar un producto (opcional)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Publicar</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="feed-list" class="feed-list">
+          <!-- Renderizado dinámicamente por live.js -->
+        </div>
+      </section>
+
+      <!-- Pestaña 2: En Vivo -->
+      <section id="tab-live" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Transmisiones en Vivo</h2>
+            <p class="muted-text">Explora salas activas, interactúa en el chat y compra productos fijados al instante.</p>
+          </div>
+          <span class="sse-status" id="sse-status" title="Estado de conexión en tiempo real">● Conectando...</span>
+        </div>
+
+        <div id="live-streams-grid" class="live-streams-grid">
+          <!-- Tarjetas de transmisiones activas -->
+        </div>
+
+        <!-- Sala en Vivo -->
+        <div id="live-room" class="live-room card hidden">
+          <div class="live-room-grid">
+            <!-- Escenario de video -->
+            <div class="live-stage-column">
+              <div id="live-video-stage" class="live-video-stage">
+                <video id="local-camera" autoplay muted playsinline class="local-camera hidden"></video>
+
+                <!-- Fondo animado simulado para transmisiones remotas -->
+                <div id="live-simulated-bg" class="live-simulated-bg">
+                  <div class="sim-orb sim-orb-1"></div>
+                  <div class="sim-orb sim-orb-2"></div>
+                  <div class="sim-stage-center">
+                    <div class="sim-avatar" id="live-stage-avatar">VM</div>
+                    <h3 id="live-stage-title">Transmisión en Vivo</h3>
+                    <p id="live-stage-host">Vendedor VivoMarket</p>
+                    <div class="audio-bars" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlay superior -->
+                <div class="live-stage-topbar">
+                  <div class="live-badges">
+                    <span class="badge-live">
+                      <span class="live-dot"></span> EN VIVO
+                    </span>
+                    <span class="badge-viewers">
+                      👁️ <span id="live-viewers">0</span>
+                    </span>
+                    <span class="badge-category" id="live-stage-category">General</span>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <button type="button" id="btn-share-stream" class="btn btn-primary btn-sm" title="Invitar personas a este en vivo">
+                      🔗 Invitar / Compartir
+                    </button>
+                    <button type="button" id="btn-end-stream" class="btn btn-danger btn-sm hidden">
+                      ⏹ Finalizar transmisión
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Capa de reacciones flotantes -->
+                <div id="floating-reactions" class="floating-reactions" aria-hidden="true"></div>
+
+                <!-- Tarjeta de producto fijado -->
+                <div id="pinned-product-card" class="pinned-product-card hidden">
+                  <!-- Renderizado dinámicamente por live.js -->
+                </div>
+              </div>
+
+              <!-- Barra inferior de info y reacciones -->
+              <div class="live-controls-bar">
+                <div class="live-stream-meta">
+                  <strong id="live-meta-title">Selecciona una transmisión</strong>
+                  <span id="live-meta-host" class="muted-text"></span>
+                </div>
+                <div class="reaction-bar" aria-label="Enviar reacción">
+                  <button type="button" class="react-btn" data-emoji="❤️" title="Me encanta">❤️</button>
+                  <button type="button" class="react-btn" data-emoji="🔥" title="Fuego">🔥</button>
+                  <button type="button" class="react-btn" data-emoji="👏" title="Aplausos">👏</button>
+                  <button type="button" class="react-btn" data-emoji="😍" title="Asombroso">😍</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel de chat en vivo -->
+            <div class="live-chat-panel">
+              <div class="live-chat-header">
+                <h4>Chat en Vivo</h4>
+                <span class="muted-text">En tiempo real</span>
+              </div>
+              <div id="live-chat-messages" class="live-chat-messages">
+                <!-- Mensajes del chat -->
+              </div>
+              <form id="live-chat-form" class="live-chat-form">
+                <input
+                  type="text"
+                  id="live-chat-input"
+                  placeholder="Escribe un comentario..."
+                  autocomplete="off"
+                  required
+                />
+                <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pestaña 2B: Videos Cortos (Reels) -->
+      <section id="tab-reels" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>🎬 Videos Cortos (Reels)</h2>
+            <p class="muted-text">Descubre clips rápidos de vendedores por región y compra productos al instante.</p>
+          </div>
+          <div class="reels-toolbar">
+            <label for="reels-region-filter" class="sr-only">Filtrar por región</label>
+            <select id="reels-region-filter" class="input-select">
+              <option value="Todas">Todas</option>
+              <option value="Toda la región">Toda la región</option>
+              <option value="Bogotá">Bogotá</option>
+              <option value="Medellín">Medellín</option>
+              <option value="Cali">Cali</option>
+              <option value="Nacional">Nacional</option>
+            </select>
+            <button type="button" id="btn-open-reel-modal" class="btn btn-primary">
+              ➕ Subir Video Corto
+            </button>
+          </div>
+        </div>
+
+        <div id="reels-grid" class="reels-grid">
+          <!-- Renderizado dinámicamente por live.js -->
+        </div>
+      </section>
+
+      <!-- Pestaña 3: Tienda / Marketplace (renderizado por commerce.js / app.js) -->
+      <section id="tab-marketplace" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Tienda VivoMarket</h2>
+            <p class="muted-text">Descubre productos destacados de creadores y tiendas verificadas.</p>
+          </div>
+        </div>
+        <div id="marketplace-filters" class="marketplace-filters"></div>
+        <div id="marketplace-grid" class="marketplace-grid"></div>
+      </section>
+
+      <!-- Pestaña 4: Panel Vendedor (renderizado por commerce.js / app.js) -->
+      <section id="tab-studio" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Panel de Vendedor</h2>
+            <p class="muted-text">Publica inventario, fija productos en tu transmisión en vivo y revisa ventas recientes.</p>
+          </div>
+        </div>
+        <div id="studio-root" class="studio-root"></div>
+      </section>
+
+      <!-- Pestaña 5: Mis Pedidos (renderizado por commerce.js / app.js) -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Mis Pedidos</h2>
+            <p class="muted-text">Historial y estado de tus compras en VivoMarket.</p>
+          </div>
+        </div>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+    </main>
+
+    <!-- Sidebar derecho: En Vivo activos y Vendedores destacados -->
+    <aside class="sidebar-right">
+      <div class="card sidebar-widget">
+        <div class="widget-header">
+          <h3>🔴 En Vivo Ahora</h3>
+          <span class="live-pulse-text">Activo</span>
+        </div>
+        <div id="sidebar-live-list" class="sidebar-live-list">
+          <p class="muted-text empty-mini">No hay transmisiones activas.</p>
+        </div>
+      </div>
+
+      <div class="card sidebar-widget">
+        <div class="widget-header">
+          <h3>⭐ Vendedores Destacados</h3>
+        </div>
+        <ul class="featured-sellers-list" id="featured-sellers-list">
+          <li class="seller-row">
+            <div class="avatar avatar-blue">TS</div>
+            <div class="seller-info">
+              <strong>TechStudio CO</strong>
+              <span>Tecnología · ★ 4.9</span>
+            </div>
+            <span class="verified-badge" title="Verificado">✓</span>
+          </li>
+          <li class="seller-row">
+            <div class="avatar avatar-pink">MV</div>
+            <div class="seller-info">
+              <strong>Moda Urbana Viva</strong>
+              <span>Moda · ★ 4.8</span>
+            </div>
+            <span class="verified-badge" title="Verificado">✓</span>
+          </li>
+          <li class="seller-row">
+            <div class="avatar avatar-amber">HC</div>
+            <div class="seller-info">
+              <strong>Hogar &amp; Café</strong>
+              <span>Hogar · ★ 4.9</span>
+            </div>
+            <span class="verified-badge" title="Verificado">✓</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Drawer lateral del Carrito -->
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <h3>🛒 Tu Carrito</h3>
+      <button type="button" id="btn-close-cart" class="icon-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="muted-text empty-mini">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <button type="button" id="btn-checkout" class="btn btn-primary btn-block">
+        Finalizar compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal: Iniciar Transmisión en Vivo -->
+  <div id="golive-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="golive-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="golive-modal-title">🔴 Iniciar Transmisión en Vivo</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="golive-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="golive-form" class="modal-form">
+        <div class="form-group">
+          <label for="golive-title">Título de la transmisión</label>
+          <input
+            type="text"
+            id="golive-title"
+            placeholder="Ej: Lanzamiento relámpago con 20% de descuento"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="golive-category">Categoría</label>
+          <select id="golive-category" class="input-select">
+            <option value="Tecnología">Tecnología</option>
+            <option value="Moda">Moda</option>
+            <option value="Hogar">Hogar</option>
+            <option value="Belleza">Belleza</option>
+            <option value="Deportes">Deportes</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="golive-product">Producto fijado inicial (opcional)</label>
+          <select id="golive-product" class="input-select">
+            <option value="">Sin producto fijado</option>
+          </select>
+        </div>
+        <div class="form-group form-checkbox">
+          <label class="checkbox-label">
+            <input type="checkbox" id="golive-use-camera" checked />
+            <span>Activar mi cámara web real (si no está disponible, se usará escenario animado)</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close" data-close-modal="golive-modal">Cancelar</button>
+          <button type="submit" class="btn btn-live">Comenzar En Vivo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Subir Video Corto (Reel) -->
+  <div id="reel-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reel-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="reel-modal-title">🎬 Subir Video Corto</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="reel-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="reel-form" class="modal-form">
+        <div class="form-group">
+          <label for="reel-title">Título del video corto</label>
+          <input
+            type="text"
+            id="reel-title"
+            placeholder="Ej: Unboxing exprés y oferta de hoy"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="reel-region">Región</label>
+          <select id="reel-region" class="input-select" required>
+            <option value="Toda la región">Toda la región</option>
+            <option value="Bogotá">Bogotá</option>
+            <option value="Medellín">Medellín</option>
+            <option value="Cali">Cali</option>
+            <option value="Nacional">Nacional</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reel-category">Categoría</label>
+          <select id="reel-category" class="input-select" required>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Moda">Moda</option>
+            <option value="Hogar">Hogar</option>
+            <option value="Belleza">Belleza</option>
+            <option value="Deportes">Deportes</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reel-product">Producto etiquetado (opcional)</label>
+          <select id="reel-product" class="input-select">
+            <option value="">Sin producto etiquetado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reel-file">Video MP4 / WebM (opcional, máx. 6 MB)</label>
+          <input type="file" id="reel-file" accept="video/mp4,video/webm" />
+          <span class="muted-text">Si no subes archivo, se creará una tarjeta promocional animada.</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close" data-close-modal="reel-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Publicar Video Corto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Checkout -->
+  <div id="checkout-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="checkout-modal-title">💳 Finalizar Compra</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="checkout-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="checkout-form" class="modal-form">
+        <div id="checkout-summary" class="checkout-summary"></div>
+        <div class="form-group">
+          <label for="checkout-name">Nombre completo</label>
+          <input type="text" id="checkout-name" placeholder="Tu nombre y apellido" required />
+        </div>
+        <div class="form-group">
+          <label for="checkout-address">Dirección de envío</label>
+          <input type="text" id="checkout-address" placeholder="Calle, número, ciudad" required />
+        </div>
+        <div class="form-group">
+          <label for="checkout-payment">Método de pago</label>
+          <select id="checkout-payment" class="input-select" required>
+            <option value="Tarjeta de crédito / débito">Tarjeta de crédito / débito</option>
+            <option value="Transferencia bancaria / PSE">Transferencia bancaria / PSE</option>
+            <option value="Billetera digital">Billetera digital</option>
+            <option value="Pago contra entrega">Pago contra entrega</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close" data-close-modal="checkout-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Autenticación -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">🔐 Cuenta VivoMarket</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="auth-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">
+          Iniciar Sesión
+        </button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">
+          Crear Cuenta
+        </button>
+      </div>
+
+      <!-- Formulario Iniciar Sesión -->
+      <form id="login-form" class="modal-form auth-panel">
+        <div class="auth-demo-note">
+          💡 <strong>Cuenta demo:</strong> <code>wilmar@vivomarket.com</code> / <code>123456</code>
+        </div>
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="wilmar@vivomarket.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close" data-close-modal="auth-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+        </div>
+      </form>
+
+      <!-- Formulario Crear Cuenta -->
+      <form id="register-form" class="modal-form auth-panel hidden">
+        <div class="form-group">
+          <label for="register-name">Nombre completo</label>
+          <input type="text" id="register-name" placeholder="Ej: Ana Torres" required />
+        </div>
+        <div class="form-group">
+          <label for="register-email">Correo electrónico</label>
+          <input type="email" id="register-email" placeholder="ana@correo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Contraseña</label>
+          <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" required />
+        </div>
+        <div class="form-group">
+          <label for="register-role">Rol en VivoMarket</label>
+          <select id="register-role" class="input-select" required>
+            <option value="comprador">Comprador</option>
+            <option value="vendedor">Vendedor</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close" data-close-modal="auth-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Invitar / Compartir En Vivo -->
+  <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-backdrop" data-close-modal="share-modal"></div>
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <h3 id="share-title">🔗 Invitar a tu En Vivo</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="share-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-form">
+        <p class="muted-text" style="margin:0 0 12px 0;">
+          Comparte este enlace para que otras personas entren directo a tu transmisión en vivo y puedan chatear o comprar.
+        </p>
+        <div class="form-group">
+          <label for="share-direct-url">Enlace directo actual</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="share-direct-url" readonly />
+            <button type="button" id="btn-copy-direct" class="btn btn-primary btn-sm">Copiar</button>
+          </div>
+        </div>
+        <div class="form-group" id="share-lan-group">
+          <label for="share-lan-url">Enlace para celulares en tu mismo Wi-Fi</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="share-lan-url" readonly />
+            <button type="button" id="btn-copy-lan" class="btn btn-secondary btn-sm">Copiar</button>
+          </div>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <a id="btn-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#25d366;border-color:#25d366;text-decoration:none;">
+            💬 Enviar por WhatsApp
+          </a>
+          <button type="button" class="btn btn-secondary modal-close" data-close-modal="share-modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Orden exacto de carga de scripts -->
+  <script src="/js/live.js"></script>
+  <script src="/js/commerce.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

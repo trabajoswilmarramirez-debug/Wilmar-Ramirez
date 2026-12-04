@@ -1,0 +1,14 @@
+{
+  "name": "vivomarket-app",
+  "version": "1.0.0",
+  "description": "VivoMarket — Plataforma social de transmisiones en vivo y comercio electrónico en tiempo real",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

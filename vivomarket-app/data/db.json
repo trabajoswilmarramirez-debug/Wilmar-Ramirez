@@ -1,0 +1,315 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Wilmar Ramírez",
+      "email": "wilmar@vivomarket.com",
+      "avatar": "WR",
+      "role": "vendedor",
+      "passwordSalt": "24762313a3c54485ffa1af1169a010dc",
+      "passwordHash": "0264c56f3ebf26ac0b4004bf5dcda05e7163ec2c2f14d50daf55a443823ff1369da74c591fdb8f84504003b9b48ce049a73ad7461c47e19c37690d2dae79abab",
+      "createdAt": "2026-12-03T10:21:19.202Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "p-1641d0b5",
+      "name": "tacones",
+      "price": 45,
+      "stock": 10,
+      "category": "hogar",
+      "sellerName": "Wilmar Ramírez",
+      "description": "detalle",
+      "imageEmoji": "🛍️",
+      "badge": "Nuevo"
+    },
+    {
+      "id": "p1",
+      "name": "Auriculares Pro Bluetooth",
+      "price": 189900,
+      "stock": 15,
+      "category": "Tecnología",
+      "sellerName": "Wilmar Ramírez",
+      "description": "Cancelación activa de ruido, 36 horas de batería y sonido Hi-Fi inalámbrico.",
+      "imageEmoji": "🎧",
+      "badge": "Más vendido"
+    },
+    {
+      "id": "p2",
+      "name": "Camiseta Urbana Oversize",
+      "price": 79000,
+      "stock": 24,
+      "category": "Moda",
+      "sellerName": "Camila Torres",
+      "description": "Algodón peinado 240g, corte relajado unisex en tonos neutros de temporada.",
+      "imageEmoji": "👕",
+      "badge": "Nuevo"
+    },
+    {
+      "id": "p3",
+      "name": "Reloj Inteligente Fit",
+      "price": 249000,
+      "stock": 10,
+      "category": "Tecnología",
+      "sellerName": "Wilmar Ramírez",
+      "description": "Pantalla AMOLED, GPS integrado, monitor de ritmo cardíaco y resistencia al agua 5ATM.",
+      "imageEmoji": "⌚",
+      "badge": "Oferta Live"
+    },
+    {
+      "id": "p4",
+      "name": "Cafetera Espresso Portátil",
+      "price": 159000,
+      "stock": 8,
+      "category": "Hogar",
+      "sellerName": "Mateo Gómez",
+      "description": "Prepara espresso cremoso en cualquier lugar con presión de 18 bares y carga USB-C.",
+      "imageEmoji": "☕",
+      "badge": "Pocas unidades"
+    },
+    {
+      "id": "p5",
+      "name": "Lámpara LED de Estudio",
+      "price": 115000,
+      "stock": 18,
+      "category": "Hogar",
+      "sellerName": "Sofía Vargas",
+      "description": "Temperatura regulable 3000K-6500K, brazo articulado y control táctil para escritorio o streaming.",
+      "imageEmoji": "💡",
+      "badge": "Recomendado"
+    },
+    {
+      "id": "p6",
+      "name": "Mochila Antirrobo Tech",
+      "price": 139000,
+      "stock": 12,
+      "category": "Accesorios",
+      "sellerName": "Camila Torres",
+      "description": "Compartimento acolchado para portátil de 16\", puerto USB externo y tela impermeable.",
+      "imageEmoji": "🎒",
+      "badge": "Envío gratis"
+    }
+  ],
+  "streams": [
+    {
+      "id": "s-1e7da87c",
+      "title": "ensayo",
+      "sellerName": "Wilmar Ramírez",
+      "category": "Moda",
+      "viewers": 25,
+      "reactions": {
+        "❤️": 0,
+        "🔥": 0,
+        "👏": 0,
+        "😍": 0
+      },
+      "pinnedProductId": "p4",
+      "isLive": false,
+      "startedAt": "2026-12-03T15:32:30.270Z",
+      "chat": [
+        {
+          "id": "c-5cf815c6",
+          "author": "Wilmar Ramírez",
+          "text": "¡Transmisión iniciada! Pregunta por cualquier producto del catálogo.",
+          "isSeller": true,
+          "time": "10:32"
+        }
+      ],
+      "region": "Toda la región"
+    },
+    {
+      "id": "s1",
+      "title": "Lanzamiento Tech en Vivo: Auriculares Pro y Smartwatch Fit",
+      "sellerName": "Wilmar Ramírez",
+      "category": "Tecnología",
+      "viewers": 328,
+      "reactions": {
+        "❤️": 42,
+        "🔥": 18,
+        "👏": 12,
+        "😍": 9
+      },
+      "pinnedProductId": "p1",
+      "isLive": true,
+      "startedAt": "2026-12-03T14:56:19.202Z",
+      "chat": [
+        {
+          "id": "c1",
+          "author": "Wilmar Ramírez",
+          "text": "¡Bienvenidos al Live de VivoMarket! Hoy probamos los Auriculares Pro en tiempo real.",
+          "isSeller": true,
+          "time": "10:02"
+        },
+        {
+          "id": "c2",
+          "author": "Laura Méndez",
+          "text": "¿Tienen envío rápido a Bogotá y Medellín?",
+          "isSeller": false,
+          "time": "10:04"
+        },
+        {
+          "id": "c3",
+          "author": "Wilmar Ramírez",
+          "text": "¡Sí Laura! Despachamos hoy mismo y llega en 24-48 horas.",
+          "isSeller": true,
+          "time": "10:05"
+        },
+        {
+          "id": "c4",
+          "author": "Andrés Salazar",
+          "text": "Se ven brutales 🔥 ya agregué unos al carrito.",
+          "isSeller": false,
+          "time": "10:07"
+        }
+      ],
+      "region": "Toda la región"
+    },
+    {
+      "id": "s2",
+      "title": "Showroom Moda & Accesorios Urbanos + Descuentos Flash",
+      "sellerName": "Camila Torres",
+      "category": "Moda",
+      "viewers": 184,
+      "reactions": {
+        "❤️": 29,
+        "🔥": 14,
+        "👏": 8,
+        "😍": 15
+      },
+      "pinnedProductId": "p2",
+      "isLive": true,
+      "startedAt": "2026-12-03T15:07:19.202Z",
+      "chat": [
+        {
+          "id": "c5",
+          "author": "Camila Torres",
+          "text": "¡Hola comunidad! Mostrando las nuevas camisetas oversize y mochilas antirrobo.",
+          "isSeller": true,
+          "time": "10:12"
+        },
+        {
+          "id": "c6",
+          "author": "Valentina Ríos",
+          "text": "¿Qué tallas quedan disponibles de la camiseta?",
+          "isSeller": false,
+          "time": "10:14"
+        },
+        {
+          "id": "c7",
+          "author": "Camila Torres",
+          "text": "Tenemos S, M, L y XL disponibles ahora mismo.",
+          "isSeller": true,
+          "time": "10:15"
+        }
+      ],
+      "region": "Toda la región"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post1",
+      "author": "Wilmar Ramírez",
+      "avatar": "WR",
+      "content": "¡Acabamos de reponer stock de los Auriculares Pro Bluetooth! Conéctate a nuestra transmisión en vivo para escuchar la prueba de cancelación de ruido.",
+      "createdAt": "2026-12-03T14:36:19.202Z",
+      "likes": 34,
+      "productId": "p1",
+      "comments": [
+        {
+          "id": "cm1",
+          "author": "Diego Patiño",
+          "text": "Los compré la semana pasada y la batería dura muchísimo.",
+          "createdAt": "2026-12-03T14:51:19.202Z"
+        }
+      ]
+    },
+    {
+      "id": "post2",
+      "author": "Camila Torres",
+      "avatar": "CT",
+      "content": "Nueva colección urbana disponible en VivoMarket. Tela gruesa de algodón premium ideal para cualquier clima. ¿Cuál color prefieres?",
+      "createdAt": "2026-12-03T13:31:19.202Z",
+      "likes": 21,
+      "productId": "p2",
+      "comments": [
+        {
+          "id": "cm2",
+          "author": "Mariana Gil",
+          "text": "Me encanta el corte oversize 😍",
+          "createdAt": "2026-12-03T13:56:19.202Z"
+        }
+      ]
+    },
+    {
+      "id": "post3",
+      "author": "Mateo Gómez",
+      "avatar": "MG",
+      "content": "Café de especialidad donde quieras ☕ Con la Cafetera Espresso Portátil preparas tu taza en menos de 2 minutos.",
+      "createdAt": "2026-12-03T11:51:19.202Z",
+      "likes": 47,
+      "productId": "p4",
+      "comments": []
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1001",
+      "buyerName": "Laura Méndez",
+      "address": "Calle 85 #14-32, Bogotá",
+      "paymentMethod": "Tarjeta de crédito",
+      "items": [
+        {
+          "productId": "p1",
+          "name": "Auriculares Pro Bluetooth",
+          "price": 189900,
+          "quantity": 1,
+          "subtotal": 189900
+        }
+      ],
+      "total": 189900,
+      "status": "Confirmado",
+      "createdAt": "2026-12-03T14:21:19.202Z"
+    }
+  ],
+  "reels": [
+    {
+      "id": "reel1",
+      "title": "Unboxing en 30s: Auriculares Pro Bluetooth con cancelación de ruido",
+      "creatorName": "Wilmar Ramírez",
+      "region": "Toda la región",
+      "category": "Tecnología",
+      "videoDataUrl": null,
+      "thumbnailEmoji": "🎧",
+      "productId": "p1",
+      "likes": 86,
+      "views": 1240,
+      "createdAt": "2026-12-03T14:06:24.022Z"
+    },
+    {
+      "id": "reel2",
+      "title": "Outfits urbanos con la Camiseta Oversize en Medellín",
+      "creatorName": "Camila Torres",
+      "region": "Medellín",
+      "category": "Moda",
+      "videoDataUrl": null,
+      "thumbnailEmoji": "👕",
+      "productId": "p2",
+      "likes": 64,
+      "views": 890,
+      "createdAt": "2026-12-03T14:31:24.022Z"
+    },
+    {
+      "id": "reel3",
+      "title": "Espresso cremoso en 60 segundos desde Bogotá ☕",
+      "creatorName": "Mateo Gómez",
+      "region": "Bogotá",
+      "category": "Hogar",
+      "videoDataUrl": null,
+      "thumbnailEmoji": "☕",
+      "productId": "p4",
+      "likes": 53,
+      "views": 715,
+      "createdAt": "2026-12-03T15:01:24.022Z"
+    }
+  ]
+}
